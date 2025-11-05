@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusBrasil | Seu site de viagens!</title>
+    <link rel="icon" class="icone" href="/imagens/icon_do_site.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="/static/menu.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="container">
+            <a href="{{ url_for('menu')}}" style="text-decoration: none;"><h1 class="logo">BusBrasil</h1></a>
+            <nav class="nav-links">
+                <a href="#" class="ajuda">Ofertas</a>
+                <a href="#" class="ajuda">Explorar</a>
+                <a href="#" class="ajuda">Ajuda</a>
+                <a href="{{ url_for('login') }}" class="entrar">Entrar</a>
+            </nav>
+        </div>
+    </header>
+    <main class="hero">
+        <div class="hero-content">
+            <h2>Viaje com conforto e segurança</h2>
+            <p>Encontre as melhores passagens de ônibus para seu destino</p>
+            <a href="{{ url_for('buscar_viagens')}}"><button class="buscar-passagens">Buscar Passagens</button></a>
+        </div>
+    </main>
+    <div class="container-viagens">
+        {% for viagem in viagens[:6] %}
+        <div class="viagem-disponivel">
+            <h3>{{ viagem.rota_id_rota.nome_rota }}</h3>
+            <p>Data: {{ viagem.data_saida }}</p>
+            <p>Horário: {{ viagem.hora_saida }}</p>
+            <p>Preço: R$ {{ viagem.preco | round(2) }}</p>
+            <button>Comprar</button>
+        </div>
+        {% endfor %}
+    </div>
+    <footer>
+        <p style="text-align: center; margin-top: auto; margin-bottom: auto;">&copy; 2025 - Todos os direitos reservados</p>
+    </footer>
+</body>
+</html>

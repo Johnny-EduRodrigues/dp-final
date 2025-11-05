@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viagens Disponíveis | BusBrasil</title>
+    <link rel="icon" class="icone" href="/imagens/icon_do_site.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='buscar.css') }}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="top-bar">
+        <div class="container">
+            <a href="{{ url_for('menu')}}" style="text-decoration: none;"><h1 class="logo">BusBrasil</h1></a>
+            <nav class="nav-links">
+                <a href="#" class="ajuda">Ofertas</a>
+                <a href="#" class="ajuda">Explorar</a>
+                <a href="#" class="ajuda">Ajuda</a>
+                <a href="{{ url_for('login')}}" class="entrar">Entrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-container">
+        <div class="listagem-container">
+            <h1 class="titulo-pagina">Todas as Viagens Disponíveis</h1>
+            
+            <section class="lista-viagens">
+
+                {% if viagens %}
+                    <div class="cards-wrapper">
+                        {% for viagem in viagens %}
+                            <div class="viagem-card">
+                                <div class="viagem-info">
+                                    <p class="rota">
+                                        <span class="cidade-origem">{{ viagem.origem }}</span> 
+                                        → 
+                                        <span class="cidade-destino">{{ viagem.destino }}</span>
+                                    </p>
+                                    <p class="detalhes">
+                                        Data: <strong>{{ viagem.data_saida }}</strong> | 
+                                        Horário: <strong>{{ viagem.hora_saida }}</strong> |
+                                        Viação: <strong>{{ viagem.viacao }}</strong>
+                                    </p>
+                                </div>
+                                <div class="viagem-acao">
+                                    <span class="preco-viagem">R$ {{ viagem.preco | round(2) }}</span>
+                                    <a href="#ainda_vai_funcionar" class="btn-comprar">Comprar</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="aviso-sem-viagens">Nenhuma viagem disponível no momento. Por favor, volte mais tarde.</p>
+                {% endif %}
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p style="text-align: center;">&copy; 2025 - Todos os direitos reservados</p>
+    </footer>
+</body>
+</html>

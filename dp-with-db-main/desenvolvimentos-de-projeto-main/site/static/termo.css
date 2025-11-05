@@ -1,0 +1,155 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 0; 
+}
+
+.container {
+    background-color: #fff; 
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+    width: 90%;
+    max-width: 900px;
+    overflow-y: auto;
+    max-height: 90vh; 
+   
+    scrollbar-width: thin;
+    scrollbar-color: #c7002e #f0f0f0;
+}
+
+
+h1 {
+    color: #c7002e;
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+h2 {
+    color: #1d1d1d; 
+    margin-top: 35px;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #f0f0f0; 
+}
+
+h3 {
+    color: #555;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+p {
+    line-height: 1.8; 
+    color: #444;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    text-align: justify;
+}
+
+strong {
+    color: #333;
+    font-weight: 700;
+}
+
+a {
+    color: #c7002e; 
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #a00025;
+}
+
+
+.atencao {
+
+    background-color: #ffeaea;
+    border: 1px solid #c7002e;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.atencao strong {
+    color: #c7002e;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.atencao p {
+    line-height: 1.5;
+    margin-bottom: 5px;
+    color: #800000;
+    text-align: left;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0 10px 0;
+}
+
+.botao-concordo {
+    background-color: #c7002e;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.botao-concordo:hover {
+    background-color: #a00025;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    p {
+        font-size: 0.95rem;
+    }
+}
